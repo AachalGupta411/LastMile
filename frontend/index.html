@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store" />
+  <meta name="description" content="LastMile - India's Leading Courier Platform for optimized delivery management." />
+  <title>LastMile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script>
+    // Only redirect guests (no authToken) to register page.
+    // Authenticated users stay on index; admins can be routed by app logic.
+    (function() {
+      if (window.location.pathname.endsWith('register.html')) return;
+      try {
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+          window.location.replace('register.html');
+          return;
+        }
+        // If token exists, optionally inspect role to redirect admins to admin.html
+        const payload = JSON.parse(atob(token.split('.')[1] || '')) || {};
+        if (payload.role === 'admin') {
+          window.location.replace('admin.html');
+        }
+      } catch (e) {
+        // On any error (malformed token), treat as guest
+        window.location.replace('register.html');
+      }
+    })();
+  </script>
+  <script>
+    // Inject logout button if logged in
+    (function() {
+      const token = localStorage.getItem('authToken');
+      if (!token) return;
+      const btn = document.createElement('button');
+      btn.className = 'logout-btn';
+      btn.textContent = 'Logout';
+      btn.onclick = function() {
+        localStorage.removeItem('authToken');
+        window.location.replace('login.html');
+      };
+      document.addEventListener('DOMContentLoaded', () => document.body.appendChild(btn));
+    })();
+  </script>
+  <div class="container">
+    <div class="badge" aria-label="Platform Badge">🚚 India's Leading Courier Platform</div>
+    <h1 class="title" aria-label="LastMile Title">LastMile</h1>
+    <p class="subtitle">Experience the future of delivery management with intelligent routing, real-time tracking, and seamless operations</p>
+    <div class="actions">
+      <button class="primary" id="startShipping" aria-label="Start Shipping" onclick="window.location.href='customer.html'">Start Shipping Now →</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-value">10K+</span><span class="stat-label">Deliveries Daily</span></div>
+      <div class="stat"><span class="stat-value">500+</span><span class="stat-label">Active Couriers</span></div>
+      <div class="stat"><span class="stat-value">98%</span><span class="stat-label">Success Rate</span></div>
+      <div class="stat"><span class="stat-value">50+</span><span class="stat-label">Cities Covered</span></div>
+    </div>
+  <div id="mainContent"></div>
+  </div>
+  <script src="app.js" defer></script>
+  <script src="optimizer.js" defer></script>
+
+  <!-- Why Choose LastMile Section -->
+  <section class="why-choose-section">
+    <h2 class="why-title">Why Choose LastMile?</h2>
+    <p class="why-subtitle">Comprehensive delivery solutions powered by cutting-edge technology</p>
+    <div class="why-features-grid">
+      <div class="why-feature-card">
+        <div class="why-feature-icon">⚡</div>
+        <div>
+          <div class="why-feature-title">Lightning Fast Delivery</div>
+          <div class="why-feature-desc">Get your packages delivered with unprecedented speed and efficiency</div>
+        </div>
+      </div>
+      <div class="why-feature-card">
+        <div class="why-feature-icon">⏰</div>
+        <div>
+          <div class="why-feature-title">24/7 Operations</div>
+          <div class="why-feature-desc">Round-the-clock service ensuring your deliveries never stop</div>
+        </div>
+      </div>
+      <div class="why-feature-card">
+        <div class="why-feature-icon">🛡️</div>
+        <div>
+          <div class="why-feature-title">Secure & Safe</div>
+          <div class="why-feature-desc">Advanced security measures to protect your valuable shipments</div>
+        </div>
+      </div>
+      <div class="why-feature-card">
+        <div class="why-feature-icon">🌐</div>
+        <div>
+          <div class="why-feature-title">Wide Coverage</div>
+          <div class="why-feature-desc">Extensive network covering all major cities and locations</div>
+        </div>
+      </div>
+      <div class="why-feature-card">
+        <div class="why-feature-icon">📊</div>
+        <div>
+          <div class="why-feature-title">Analytics Dashboard</div>
+          <div class="why-feature-desc">Comprehensive insights and reports for better decision making</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call-to-Action Banner -->
+  <section class="cta-banner">
+    <div class="cta-content">
+      <div class="cta-icon">👥</div>
+      <h2 class="cta-title">Ready to Transform Your Deliveries?</h2>
+      <p class="cta-subtitle">Join thousands of businesses already using LastMile for their delivery needs</p>
+      <div class="cta-buttons">
+        <button class="cta-btn-primary" onclick="window.location.href='customer.html'">Get Started Free →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section footer-brand-section">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-icon">🚚</div>
+            <span class="logo-text">LastMile</span>
+          </div>
+          <p class="footer-tagline">Leading delivery management platform trusted by businesses nationwide.</p>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3 class="footer-title">Product</h3>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Features</a></li>
+          <li><a href="#" class="footer-link">Pricing</a></li>
+          <li><a href="#" class="footer-link">API</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3 class="footer-title">Company</h3>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">About Us</a></li>
+          <li><a href="#" class="footer-link">Careers</a></li>
+          <li><a href="#" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3 class="footer-title">Support</h3>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Help Center</a></li>
+          <li><a href="#" class="footer-link">Terms of Service</a></li>
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-copyright">
+        <p>© 2025 LastMile. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Registration Script -->
+  <script>
+    const API_BASE = 'http://localhost:5001';
+    const form = document.getElementById('registerForm');
+    // Make sure you have this div in your HTML: <div id="registerResult"></div>
+    let resultDiv = document.getElementById('registerResult');
+    if (!resultDiv) {
+      resultDiv = document.createElement('div');
+      resultDiv.id = 'registerResult';
+      form.parentNode.appendChild(resultDiv);
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        address: form.address.value,
+        password: form.password.value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (res.ok) {
+          resultDiv.textContent = "Registration successful! Redirecting...";
+          resultDiv.className = "register-success";
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1200); // Redirect after 1.2 seconds
+        } else {
+          resultDiv.textContent = result.message || "Registration failed.";
+          resultDiv.className = "register-error";
+        }
+      } catch (err) {
+        resultDiv.textContent = "Network error. Please try again.";
+        resultDiv.className = "register-error";
+      }
+    };
+  </script>
+</body>
+</html>

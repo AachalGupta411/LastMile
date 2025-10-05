@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | LastMile</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: #f8fafc; 
+      color: #1e293b; 
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .register-container {
+      max-width: 420px;
+      width: 100%;
+      margin: 20px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+      padding: 36px 32px 32px 32px;
+      text-align: center;
+    }
+    .register-title { 
+      color: #1e293b; 
+      font-size: 2.1rem; 
+      font-weight: 700; 
+      margin-bottom: 18px; 
+    }
+    .register-desc { 
+      color: #64748b; 
+      font-size: 1.1rem; 
+      margin-bottom: 28px; 
+      line-height: 1.6;
+    }
+    label { 
+      display: block; 
+      text-align: left; 
+      margin: 10px 0 5px; 
+      color: #374151;
+      font-weight: 500;
+    }
+    input { 
+      width: 100%; 
+      padding: 12px; 
+      border-radius: 8px; 
+      border: 1px solid #d1d5db; 
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      outline: none;
+    }
+    button { 
+      margin-top: 20px; 
+      padding: 12px 24px; 
+      border: none; 
+      border-radius: 8px; 
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); 
+      color: white; 
+      font-weight: 600; 
+      cursor: pointer; 
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+    button:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+      transform: translateY(-1px);
+    }
+    .register-success { 
+      color: #059669; 
+      margin-top: 18px; 
+      font-weight: 600; 
+      background: #d1fae5;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #a7f3d0;
+    }
+    .register-error { 
+      color: #dc2626; 
+      margin-top: 18px; 
+      font-weight: 600; 
+      background: #fee2e2;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #fecaca;
+    }
+    .login-link { 
+      display: block; 
+      margin-top: 24px; 
+      color: #3b82f6; 
+      text-decoration: none; 
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .login-link:hover { 
+      color: #1d4ed8; 
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="register-title">Create Your Account</div>
+    <div class="register-desc">Sign up to start booking and managing your deliveries with LastMile.</div>
+    <form id="registerForm">
+      <label>Full Name
+        <input name="name" required autocomplete="name" />
+      </label>
+      <label>Email
+        <input name="email" type="email" required autocomplete="email" />
+      </label>
+      <label>Phone
+        <input name="phone" required autocomplete="tel" />
+      </label>
+      <label>Address
+        <input name="address" required autocomplete="address-line1" />
+      </label>
+      <label>Password
+        <input name="password" type="password" required autocomplete="new-password" />
+      </label>
+      <button type="submit">Register</button>
+    </form>
+    <div id="registerResult"></div>
+    <a class="login-link" href="login.html">Already have an account? Login</a>
+  </div>
+
+  <script>
+  const API_BASE = 'http://localhost:5001';
+  const form = document.getElementById('registerForm');
+  const resultDiv = document.getElementById('registerResult');
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const data = {
+      name: form.name.value,
+      email: form.email.value,
+      phone: form.phone.value,
+      address: form.address.value,
+      password: form.password.value
+    };
+
+    try {
+      const res = await fetch(`${API_BASE}/api/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (res.ok) {
+        // If backend returned a token, store it and route by role
+        if (result && result.token) {
+          localStorage.setItem('authToken', result.token);
+          try {
+            const payload = JSON.parse(atob(result.token.split('.')[1] || '')) || {};
+            const next = payload.role === 'admin' ? 'admin.html' : 'index.html';
+            resultDiv.textContent = "Registration successful! Redirecting...";
+            resultDiv.className = "register-success";
+            setTimeout(() => { window.location.href = next; }, 900);
+            return;
+          } catch(_) {}
+        }
+        resultDiv.textContent = "Registration successful! Redirecting...";
+        resultDiv.className = "register-success";
+        setTimeout(() => { window.location.href = "index.html"; }, 900);
+      } else {
+        resultDiv.textContent = result.message || "Registration failed.";
+        resultDiv.className = "register-error";
+      }
+    } catch (err) {
+      resultDiv.textContent = "Network error. Please try again.";
+      resultDiv.className = "register-error";
+    }
+  };
+  </script>
+</body>
+</html>

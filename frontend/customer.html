@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store" />
+  <meta name="description" content="Customer Portal - Track and manage your deliveries" />
+  <title>Customer Portal - LastMile</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .customer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f8fafc;
+      min-height: 100vh;
+    }
+    
+    .customer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    
+    .customer-title-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .customer-title {
+      font-size: 2.5rem;
+      color: #1e293b;
+      margin: 0;
+      font-weight: 700;
+    }
+    
+    .customer-subtitle {
+      color: #64748b;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    
+    .customer-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    
+    .logout-btn {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+    }
+    
+    .logout-btn:hover {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.4);
+      transform: translateY(-1px);
+    }
+    
+    .new-delivery-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+    
+    .new-delivery-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+      transform: translateY(-1px);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .stat-card:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .stat-card-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.5rem;
+      color: #3b82f6;
+    }
+    
+    .stat-card-title {
+      color: #64748b;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .stat-card-value {
+      color: #1e293b;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .stat-card-subtitle {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    
+    /* Comprehensive Metrics Cards */
+    .metrics-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .metric-overview-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .metric-overview-card:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .metric-overview-card.primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+      border-color: #3b82f6;
+    }
+    
+    .metric-overview-card.primary .metric-overview-title,
+    .metric-overview-card.primary .metric-overview-subtitle {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .metric-overview-card.primary .metric-overview-value {
+      color: white;
+    }
+    
+    .metric-overview-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+    }
+    
+    .metric-overview-card.primary .metric-overview-icon {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .metric-overview-card:not(.primary) .metric-overview-icon {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+    
+    .metric-overview-title {
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .metric-overview-value {
+      color: #1e293b;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .metric-overview-subtitle {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    
+    .metric-overview-change {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .metric-overview-change.positive {
+      color: #059669;
+    }
+    
+    .metric-overview-change.negative {
+      color: #dc2626;
+    }
+    
+    .metric-overview-change.neutral {
+      color: #64748b;
+    }
+    
+    .metric-overview-card.primary .metric-overview-change {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Charts Section */
+    .charts-section {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .chart-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .chart-title {
+      color: #1e293b;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    
+    .chart-period {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    
+    .chart-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 1rem;
+      border: 2px dashed #e2e8f0;
+    }
+    
+    .chart-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+    
+    .chart-stat {
+      text-align: center;
+    }
+    
+    .chart-stat-value {
+      color: #1e293b;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .chart-stat-label {
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+    
+    /* Order Status Cards */
+    .order-status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    
+    .order-status-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .order-status-card:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+      transform: translateY(-1px);
+    }
+    
+    .order-status-card.new { border-left: 4px solid #3b82f6; }
+    .order-status-card.pending { border-left: 4px solid #f59e0b; }
+    .order-status-card.in-transit { border-left: 4px solid #8b5cf6; }
+    .order-status-card.delivered { border-left: 4px solid #10b981; }
+    
+    .order-status-value {
+      color: #1e293b;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .order-status-label {
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    
+    .order-status-change {
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    
+    .order-status-change.positive { color: #059669; }
+    .order-status-change.negative { color: #dc2626; }
+    .order-status-change.neutral { color: #64748b; }
+    
+    .deliveries-section {
+      margin-top: 40px;
+    }
+    
+    /* Enhanced Table Styling */
+    .deliveries-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    
+    .deliveries-table th, .deliveries-table td {
+      padding: 16px 20px;
+      text-align: left;
+      color: #374151;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    
+    .deliveries-table th {
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .deliveries-table tr:hover {
+      background: #f8fafc;
+    }
+    
+    .deliveries-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .delivery-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .delivery-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    
+    .delivery-info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .delivery-id {
+      font-weight: 500;
+      color: #1e293b;
+      font-size: 0.9rem;
+    }
+    
+    .delivery-route {
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+      color: #1e293b;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+    
+    .delivery-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .delivery-card:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .delivery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    
+    .delivery-id {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0;
+    }
+    
+    .delivery-eta {
+      color: #64748b;
+      font-size: 1rem;
+      margin: 4px 0 0 0;
+    }
+    
+    .delivery-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .delivery-tag {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .tag-priority-high {
+      background: #dc3545;
+      color: #fff;
+    }
+    
+    .tag-priority-medium {
+      background: #fd7e14;
+      color: #fff;
+    }
+    
+    .tag-priority-low {
+      background: #6c757d;
+      color: #fff;
+    }
+    
+    .tag-status-ofd {
+      background: #17a2b8;
+      color: #fff;
+    }
+    
+    .tag-status-picked {
+      background: #ffc107;
+      color: #000;
+    }
+    
+    .tag-status-pending {
+      background: #6c757d;
+      color: #fff;
+    }
+    
+    .delivery-locations {
+      margin: 16px 0;
+    }
+    
+    .location-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    
+    .location-icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+    
+    .location-pickup {
+      color: #3b82f6;
+    }
+    
+    .location-drop {
+      color: #ef4444;
+    }
+    
+    .location-text {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+    
+    .delivery-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    
+    .action-btn {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-details {
+      background: #23234a;
+      color: #fff;
+      border: 1px solid #3a2d6a;
+    }
+    
+    .btn-details:hover {
+      background: #2d184e;
+      border: 1px solid #a259ff;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+    
+    .modal-content {
+      background: #ffffff;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .modal-title {
+      color: #1e293b;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+    
+    .close {
+      color: #64748b;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    
+    .close:hover {
+      color: #1e293b;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      color: #374151;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    
+    .form-group input:focus, .form-group select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      outline: none;
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 30px;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    }
+    
+    .btn-secondary {
+      background: #f8fafc;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+    
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    
+    .error {
+      background: #dc3545;
+      color: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    
+    .success {
+      background: #28a745;
+      color: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    
+    @media (max-width: 768px) {
+      .customer-container {
+        padding: 15px;
+      }
+      
+      .customer-header {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      
+      .delivery-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // If an admin lands here, route them to admin portal
+    (function() {
+      const token = localStorage.getItem('authToken');
+      if (!token) return;
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1] || '')) || {};
+        if (payload.role === 'admin') { window.location.replace('admin.html'); }
+      } catch(_) {}
+    })();
+  </script>
+  <script>
+    // Add logout button if logged in
+    (function() {
+      const token = localStorage.getItem('authToken');
+      if (!token) return;
+      
+      document.addEventListener('DOMContentLoaded', () => {
+        const actionsDiv = document.querySelector('.customer-actions');
+        if (actionsDiv) {
+          const btn = document.createElement('button');
+          btn.className = 'logout-btn';
+          btn.textContent = 'Logout';
+          btn.onclick = function() {
+            localStorage.removeItem('authToken');
+            window.location.replace('login.html');
+          };
+          actionsDiv.appendChild(btn);
+        }
+      });
+    })();
+  </script>
+  <div class="customer-container">
+    <div class="customer-header">
+      <div class="customer-title-section">
+        <h1 class="customer-title">Customer Portal</h1>
+        <p class="customer-subtitle">Track and manage your deliveries</p>
+      </div>
+      <div class="customer-actions">
+        <button class="new-delivery-btn" onclick="openDeliveryModal()">+ New Delivery</button>
+      </div>
+    </div>
+
+    <!-- Comprehensive Metrics Overview -->
+    <div class="metrics-overview">
+      <div class="metric-overview-card primary">
+        <div class="metric-overview-icon">📦</div>
+        <div class="metric-overview-title">Total Deliveries</div>
+        <div class="metric-overview-value" id="totalDeliveries">0</div>
+        <div class="metric-overview-subtitle">All time deliveries</div>
+        <div class="metric-overview-change positive">
+          <span>↗</span> <span id="totalDeliveriesChange">+12%</span> <span>this month</span>
+        </div>
+      </div>
+      
+      <div class="metric-overview-card">
+        <div class="metric-overview-icon">🚚</div>
+        <div class="metric-overview-title">Active Deliveries</div>
+        <div class="metric-overview-value" id="activeDeliveries">0</div>
+        <div class="metric-overview-subtitle">Currently in progress</div>
+        <div class="metric-overview-change positive">
+          <span>↗</span> <span id="activeDeliveriesChange">+8%</span> <span>this week</span>
+        </div>
+      </div>
+      
+      <div class="metric-overview-card">
+        <div class="metric-overview-icon">✅</div>
+        <div class="metric-overview-title">Completed Today</div>
+        <div class="metric-overview-value" id="completedToday">0</div>
+        <div class="metric-overview-subtitle">Successfully delivered</div>
+        <div class="metric-overview-change positive">
+          <span>↗</span> <span id="completedTodayChange">+15%</span> <span>vs yesterday</span>
+        </div>
+      </div>
+      
+      <div class="metric-overview-card">
+        <div class="metric-overview-icon">⏰</div>
+        <div class="metric-overview-title">Avg. Delivery Time</div>
+        <div class="metric-overview-value" id="avgDeliveryTime">0h</div>
+        <div class="metric-overview-subtitle">From pickup to delivery</div>
+        <div class="metric-overview-change negative">
+          <span>↘</span> <span id="avgDeliveryTimeChange">-15%</span> <span>this week</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Charts Section -->
+    <div class="charts-section">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Delivery Trends</h3>
+          <span class="chart-period">This Month</span>
+        </div>
+        <div class="chart-placeholder">
+          📈 Delivery trends chart would go here
+        </div>
+        <div class="chart-stats">
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="chartCompleted">0</div>
+            <div class="chart-stat-label">Completed</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="chartPending">0</div>
+            <div class="chart-stat-label">Pending</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="chartInTransit">0</div>
+            <div class="chart-stat-label">In Transit</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Performance</h3>
+          <span class="chart-period">This Week</span>
+        </div>
+        <div class="chart-placeholder">
+          📊 Performance metrics would go here
+        </div>
+        <div class="chart-stats">
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="successRate">0%</div>
+            <div class="chart-stat-label">Success Rate</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="customerRating">0★</div>
+            <div class="chart-stat-label">Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Order Status Summary -->
+    <div class="order-status-grid">
+      <div class="order-status-card new">
+        <div class="order-status-value" id="newOrders">0</div>
+        <div class="order-status-label">New Orders</div>
+        <div class="order-status-change positive" id="newOrdersChange">+2.6% than last week</div>
+      </div>
+      
+      <div class="order-status-card pending">
+        <div class="order-status-value" id="pendingOrders">0</div>
+        <div class="order-status-label">Pending Orders</div>
+        <div class="order-status-change positive" id="pendingOrdersChange">+1.2% than last week</div>
+      </div>
+      
+      <div class="order-status-card in-transit">
+        <div class="order-status-value" id="inTransitOrders">0</div>
+        <div class="order-status-label">In Transit</div>
+        <div class="order-status-change negative" id="inTransitOrdersChange">-0.6% than last week</div>
+      </div>
+      
+      <div class="order-status-card delivered">
+        <div class="order-status-value" id="deliveredOrders">0</div>
+        <div class="order-status-label">Delivered</div>
+        <div class="order-status-change positive" id="deliveredOrdersChange">+2.6% than last week</div>
+      </div>
+    </div>
+
+    <div class="deliveries-section">
+      <h2 class="section-title">Active Deliveries</h2>
+      <div id="deliveries-content">
+        <div class="loading">Loading deliveries...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Delivery Modal -->
+  <div id="deliveryModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Delivery</h3>
+        <span class="close" onclick="closeModal('deliveryModal')">&times;</span>
+      </div>
+      <form id="deliveryForm">
+        <div class="form-group">
+          <label for="pickupAddress">Pickup Address</label>
+          <input type="text" id="pickupAddress" name="pickupAddress" required>
+        </div>
+        <div class="form-group">
+          <label for="dropAddress">Drop Address</label>
+          <input type="text" id="dropAddress" name="dropAddress" required>
+        </div>
+        <div class="form-group">
+          <label for="deliveryDate">Delivery Date</label>
+          <input type="date" id="deliveryDate" name="deliveryDate" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('deliveryModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Delivery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5001';
+    let deliveries = [];
+
+    // Helper function to get auth headers
+    function getAuthHeaders() {
+      const token = localStorage.getItem('authToken');
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      };
+    }
+
+    // Load deliveries
+    async function loadDeliveries() {
+      try {
+        const response = await fetch(`${API_BASE}/api/deliveries`, {
+          headers: getAuthHeaders()
+        });
+        if (!response.ok) throw new Error('Failed to fetch deliveries');
+        
+        deliveries = await response.json();
+        renderDeliveries();
+        updateStats();
+      } catch (error) {
+        document.getElementById('deliveries-content').innerHTML = 
+          `<div class="error">Error loading deliveries: ${error.message}</div>`;
+      }
+    }
+
+    // Render deliveries
+    function renderDeliveries() {
+      const content = document.getElementById('deliveries-content');
+      
+      if (deliveries.length === 0) {
+        content.innerHTML = '<div class="loading">No deliveries found</div>';
+        return;
+      }
+
+      const tableHTML = `
+        <table class="deliveries-table">
+          <thead>
+            <tr>
+              <th>Delivery</th>
+              <th>Route</th>
+              <th>Status</th>
+              <th>Delivery Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${deliveries.map(delivery => `
+              <tr>
+                <td>
+                  <div class="delivery-profile">
+                    <div class="delivery-avatar">${delivery._id.slice(-2).toUpperCase()}</div>
+                    <div class="delivery-info">
+                      <div class="delivery-id">#${delivery._id.slice(-8)}</div>
+                      <div class="delivery-route">${delivery.pickup.address.split(',')[0]} → ${delivery.drop.address.split(',')[0]}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="delivery-info">
+                    <div class="delivery-route">${delivery.pickup.address}</div>
+                    <div class="delivery-route">↓</div>
+                    <div class="delivery-route">${delivery.drop.address}</div>
+                  </div>
+                </td>
+                <td>
+                  <span class="delivery-tag tag-status-${delivery.status}">
+                    ${getStatusText(delivery.status)}
+                  </span>
+                </td>
+                <td>
+                  <span class="delivery-tag">
+                    ${delivery.deliveryDate ? new Date(delivery.deliveryDate).toLocaleDateString() : 'N/A'}
+                  </span>
+                </td>
+                <td>
+                  <button class="view-btn" onclick="showDeliveryDetails('${delivery._id}')">View</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      
+      content.innerHTML = tableHTML;
+    }
+
+    // Get ETA based on status
+    function getETA(status) {
+      const now = new Date();
+      switch (status) {
+        case 'pending':
+          return 'Tomorrow';
+        case 'ofd':
+          const eta = new Date(now.getTime() + 2 * 60 * 60 * 1000); // 2 hours from now
+          return eta.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        case 'delivered':
+          return 'Completed';
+        default:
+          return 'TBD';
+      }
+    }
+
+    // Get status text
+    function getStatusText(status) {
+      switch (status) {
+        case 'pending':
+          return 'pending';
+        case 'ofd':
+          return 'out for delivery';
+        case 'delivered':
+          return 'delivered';
+        default:
+          return status;
+      }
+    }
+
+    // Update comprehensive statistics
+    function updateStats() {
+      const totalDeliveries = deliveries.length;
+      const activeDeliveries = deliveries.filter(d => d.status !== 'delivered').length;
+      const completedToday = deliveries.filter(d => d.status === 'delivered').length;
+      const pendingDeliveries = deliveries.filter(d => d.status === 'pending').length;
+      const inTransitDeliveries = deliveries.filter(d => d.status === 'ofd').length;
+      
+      // Update main metrics
+      document.getElementById('totalDeliveries').textContent = totalDeliveries;
+      document.getElementById('activeDeliveries').textContent = activeDeliveries;
+      document.getElementById('completedToday').textContent = completedToday;
+      
+      // Calculate average delivery time (mock calculation)
+      const avgTime = completedToday > 0 ? (2.5 + Math.random() * 1.5).toFixed(1) : 0;
+      document.getElementById('avgDeliveryTime').textContent = `${avgTime}h`;
+      
+      // Update chart statistics
+      document.getElementById('chartCompleted').textContent = completedToday;
+      document.getElementById('chartPending').textContent = pendingDeliveries;
+      document.getElementById('chartInTransit').textContent = inTransitDeliveries;
+      
+      // Update order status cards
+      document.getElementById('newOrders').textContent = pendingDeliveries;
+      document.getElementById('pendingOrders').textContent = pendingDeliveries;
+      document.getElementById('inTransitOrders').textContent = inTransitDeliveries;
+      document.getElementById('deliveredOrders').textContent = completedToday;
+      
+      // Mock performance metrics
+      const successRate = totalDeliveries > 0 ? Math.round((completedToday / totalDeliveries) * 100) : 0;
+      const customerRating = (4.2 + Math.random() * 0.8).toFixed(1);
+      
+      document.getElementById('successRate').textContent = `${successRate}%`;
+      document.getElementById('customerRating').textContent = `${customerRating}★`;
+    }
+
+    // Show delivery details
+    function showDeliveryDetails(deliveryId) {
+      const delivery = deliveries.find(d => d._id === deliveryId);
+      if (!delivery) return;
+      
+  alert(`Delivery Details:\n\nID: DEL${delivery._id.slice(-3).toUpperCase()}\nStatus: ${getStatusText(delivery.status)}\nDelivery Date: ${delivery.deliveryDate ? new Date(delivery.deliveryDate).toLocaleString() : 'N/A'}\nPickup: ${delivery.pickup.address}\nDrop-off: ${delivery.drop.address}\nCourier: ${delivery.courierId ? delivery.courierId.name : 'Unassigned'}`);
+    }
+
+    // Modal functions
+    function openDeliveryModal() {
+      document.getElementById('deliveryModal').style.display = 'block';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Form submission
+    document.getElementById('deliveryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      
+      // Get customer ID from JWT token
+      const token = localStorage.getItem('authToken');
+      let customerId = null;
+      if (token) {
+        try {
+          const payload = JSON.parse(atob(token.split('.')[1] || ''));
+          customerId = payload.id;
+        } catch (e) {
+          console.error('Error parsing token:', e);
+        }
+      }
+      
+      // Add customer ID and default coordinates for pickup and drop locations
+      data.customerId = customerId;
+      data.pickup = {
+        address: data.pickupAddress,
+        location: {
+          type: 'Point',
+          coordinates: [77.2090, 28.6139] // Default to Delhi coordinates
+        }
+      };
+      data.drop = {
+        address: data.dropAddress,
+        location: {
+          type: 'Point',
+          coordinates: [77.2090, 28.6139] // Default to Delhi coordinates
+        }
+      };
+      
+      delete data.pickupAddress;
+      delete data.dropAddress;
+      
+      try {
+        const response = await fetch(`${API_BASE}/api/deliveries`, {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          body: JSON.stringify(data)
+        });
+        
+        if (!response.ok) throw new Error('Failed to create delivery');
+        
+        showMessage('Delivery created successfully', 'success');
+        closeModal('deliveryModal');
+        e.target.reset();
+        loadDeliveries();
+      } catch (error) {
+        showMessage(`Error creating delivery: ${error.message}`, 'error');
+      }
+    });
+
+    // Show message
+    function showMessage(message, type) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = type;
+      messageDiv.textContent = message;
+      messageDiv.style.position = 'fixed';
+      messageDiv.style.top = '20px';
+      messageDiv.style.right = '20px';
+      messageDiv.style.zIndex = '1001';
+      messageDiv.style.minWidth = '300px';
+      
+      document.body.appendChild(messageDiv);
+      
+      setTimeout(() => {
+        messageDiv.remove();
+      }, 3000);
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+    }
+
+    // Load initial data
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDeliveries();
+    });
+  </script>
+  <script src="utils.js" defer></script>
+</body>
+</html>

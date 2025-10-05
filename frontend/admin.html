@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store" />
+  <meta name="description" content="Admin Portal - LastMile Management Dashboard" />
+  <title>Admin Portal - LastMile</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-container {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    
+    .admin-title-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .admin-title {
+      font-size: 2.5rem;
+      color: #1e293b;
+      margin: 0;
+      font-weight: 700;
+    }
+    
+    .admin-subtitle {
+      color: #64748b;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    
+    .admin-user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    
+    .user-name {
+      color: #64748b;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    
+    .logout-btn {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+    }
+    
+    .logout-btn:hover {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.4);
+      transform: translateY(-1px);
+    }
+    
+    .admin-nav {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    
+    /* Metrics Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .metric-card:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .metric-card-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: white;
+    }
+    
+    .metric-card-icon.orders { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+    .metric-card-icon.deliveries { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .metric-card-icon.couriers { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+    .metric-card-icon.revenue { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+    
+    .metric-card-title {
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .metric-card-value {
+      color: #1e293b;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .metric-card-change {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .metric-card-change.positive {
+      color: #059669;
+    }
+    
+    .metric-card-change.negative {
+      color: #dc2626;
+    }
+    
+    .metric-card-change.neutral {
+      color: #64748b;
+    }
+    
+    .metric-card-subtitle {
+      color: #64748b;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+    
+    /* Charts Section */
+    .charts-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .chart-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .chart-title {
+      color: #1e293b;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    
+    .chart-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 1rem;
+      border: 2px dashed #e2e8f0;
+    }
+    
+    .chart-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+    
+    .chart-stat {
+      text-align: center;
+    }
+    
+    .chart-stat-value {
+      color: #1e293b;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .chart-stat-label {
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+    
+    .nav-btn {
+      background: #f8fafc;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .nav-btn.active {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+      border: 1px solid #3b82f6;
+    }
+    
+    .nav-btn:hover {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+    
+    .section {
+      display: none;
+    }
+    
+    .section.active {
+      display: block;
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+      color: #1e293b;
+      margin: 0;
+    }
+    
+    .add-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+    
+    .add-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+      transform: translateY(-1px);
+    }
+    
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    
+    .admin-table th, .admin-table td {
+      padding: 16px 20px;
+      text-align: left;
+      color: #374151;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    
+    .admin-table th {
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .admin-table tr:hover {
+      background: #f8fafc;
+    }
+    
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .table-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .table-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    
+    .table-name {
+      font-weight: 500;
+      color: #1e293b;
+    }
+    
+    .status-select {
+      background: #ffffff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .status-select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      outline: none;
+    }
+    
+    .delete-btn {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .delete-btn:hover {
+      background: #c82333;
+      box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+    }
+    
+    .status-pending {
+      color: #ffc107;
+      font-weight: 600;
+    }
+    
+    .status-ofd {
+      color: #17a2b8;
+      font-weight: 600;
+    }
+    
+    .status-delivered {
+      color: #28a745;
+      font-weight: 600;
+    }
+    
+    .status-available {
+      color: #28a745;
+      font-weight: 600;
+    }
+    
+    .status-busy {
+      color: #dc3545;
+      font-weight: 600;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+    
+    .error {
+      background: #dc3545;
+      color: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    
+    .success {
+      background: #28a745;
+      color: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+    
+    .modal-content {
+      background: #ffffff;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .modal-title {
+      color: #1e293b;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+    
+    .close {
+      color: #64748b;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    
+    .close:hover {
+      color: #1e293b;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      color: #374151;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    
+    .form-group input:focus, .form-group select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      outline: none;
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 30px;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    }
+    
+    .btn-secondary {
+      background: #f8fafc;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+    
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    
+    @media (max-width: 768px) {
+      .admin-container {
+        margin: 10px;
+        padding: 15px;
+      }
+      
+      .admin-nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .admin-table {
+        font-size: 0.9rem;
+      }
+      
+      .admin-table th, .admin-table td {
+        padding: 10px 8px;
+      }
+      
+      .section-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // Gate admin page to admins only
+    (function() {
+      const token = localStorage.getItem('authToken');
+      if (!token) { window.location.replace('login.html'); return; }
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1] || '')) || {};
+        if (payload.role !== 'admin') { window.location.replace('index.html'); }
+      } catch(_) { window.location.replace('index.html'); }
+    })();
+  </script>
+  <script>
+    // Add logout button when authenticated
+    (function() {
+      const token = localStorage.getItem('authToken');
+      if (!token) return;
+      
+      document.addEventListener('DOMContentLoaded', () => {
+        const userInfoDiv = document.querySelector('.admin-user-info');
+        if (userInfoDiv) {
+          const btn = document.createElement('button');
+          btn.className = 'logout-btn';
+          btn.textContent = 'Logout';
+          btn.onclick = function() {
+            localStorage.removeItem('authToken');
+            window.location.replace('login.html');
+          };
+          userInfoDiv.appendChild(btn);
+        }
+      });
+    })();
+  </script>
+  <div class="admin-container">
+    <div class="admin-header">
+      <div class="admin-title-section">
+        <div>
+          <h1 class="admin-title">Admin Portal</h1>
+          <p class="admin-subtitle">Complete control over your delivery operations</p>
+        </div>
+      </div>
+      <div class="admin-user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-name">Admin User</div>
+      </div>
+    </div>
+    
+    <div class="admin-nav">
+      <button class="nav-btn active" onclick="showSection('deliveries')">Manage Deliveries</button>
+    </div>
+    
+    <!-- Metrics Cards -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-card-icon orders">📦</div>
+        <div class="metric-card-title">Total Orders</div>
+        <div class="metric-card-value" id="totalOrders">0</div>
+        <div class="metric-card-change positive">
+          <span>↗</span> <span id="ordersChange">+12%</span> <span>this month</span>
+        </div>
+      </div>
+      
+      <div class="metric-card">
+        <div class="metric-card-icon deliveries">🚚</div>
+        <div class="metric-card-title">Active Deliveries</div>
+        <div class="metric-card-value" id="activeDeliveries">0</div>
+        <div class="metric-card-change positive">
+          <span>↗</span> <span id="deliveriesChange">+8%</span> <span>this month</span>
+        </div>
+      </div>
+      
+      <div class="metric-card">
+        <div class="metric-card-icon couriers">👥</div>
+        <div class="metric-card-title">Available Couriers</div>
+        <div class="metric-card-value" id="availableCouriers">0</div>
+        <div class="metric-card-change neutral">
+          <span>→</span> <span id="couriersChange">0%</span> <span>this month</span>
+        </div>
+      </div>
+      
+      <div class="metric-card">
+        <div class="metric-card-icon revenue">💰</div>
+        <div class="metric-card-title">Revenue</div>
+        <div class="metric-card-value" id="totalRevenue">₹0</div>
+        <div class="metric-card-change positive">
+          <span>↗</span> <span id="revenueChange">+15%</span> <span>this month</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Charts Section -->
+    <div class="charts-section">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Delivery Trends</h3>
+          <span style="color: #64748b; font-size: 0.9rem;">This Month</span>
+        </div>
+        <div class="chart-placeholder">
+          📈 Chart visualization would go here
+        </div>
+        <div class="chart-stats">
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="completedDeliveries">0</div>
+            <div class="chart-stat-label">Completed</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="pendingDeliveries">0</div>
+            <div class="chart-stat-label">Pending</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="inTransitDeliveries">0</div>
+            <div class="chart-stat-label">In Transit</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Courier Performance</h3>
+          <span style="color: #64748b; font-size: 0.9rem;">This Week</span>
+        </div>
+        <div class="chart-placeholder">
+          📊 Performance metrics would go here
+        </div>
+        <div class="chart-stats">
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="avgDeliveryTime">0h</div>
+            <div class="chart-stat-label">Avg Time</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="successRate">0%</div>
+            <div class="chart-stat-label">Success Rate</div>
+          </div>
+          <div class="chart-stat">
+            <div class="chart-stat-value" id="customerRating">0★</div>
+            <div class="chart-stat-label">Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Couriers Section -->
+  <div id="couriers-section" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Couriers Management</h2>
+        <button class="add-btn" onclick="openCourierModal()">+ Add Courier</button>
+      </div>
+      <div id="couriers-content">
+        <div class="loading">Loading couriers...</div>
+      </div>
+    </div>
+
+    <!-- Deliveries Section -->
+  <div id="deliveries-section" class="section active">
+      <div class="section-header">
+        <h2 class="section-title">Deliveries Management</h2>
+        <button class="add-btn" onclick="openDeliveryModal()">+ Add Delivery</button>
+      </div>
+      <div id="deliveries-content">
+        <div class="loading">Loading deliveries...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Courier Modal -->
+  <div id="courierModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Courier</h3>
+        <span class="close" onclick="closeModal('courierModal')">&times;</span>
+      </div>
+      <form id="courierForm">
+        <div class="form-group">
+          <label for="courierName">Name</label>
+          <input type="text" id="courierName" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="courierPhone">Phone</label>
+          <input type="tel" id="courierPhone" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="courierVehicle">Vehicle</label>
+          <select id="courierVehicle" name="vehicle" required>
+            <option value="">Select Vehicle</option>
+            <option value="bike">Bike</option>
+            <option value="car">Car</option>
+            <option value="van">Van</option>
+            <option value="truck">Truck</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="courierStatus">Status</label>
+          <select id="courierStatus" name="status" required>
+            <option value="available">Available</option>
+            <option value="busy">Busy</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('courierModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Courier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Delivery Modal -->
+  <div id="deliveryModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Delivery</h3>
+        <span class="close" onclick="closeModal('deliveryModal')">&times;</span>
+      </div>
+      <form id="deliveryForm">
+        <div class="form-group">
+          <label for="deliveryCustomerId">Customer ID</label>
+          <input type="text" id="deliveryCustomerId" name="customerId" required>
+        </div>
+        <div class="form-group">
+          <label for="pickupAddress">Pickup Address</label>
+          <input type="text" id="pickupAddress" name="pickupAddress" required>
+        </div>
+        <div class="form-group">
+          <label for="dropAddress">Drop Address</label>
+          <input type="text" id="dropAddress" name="dropAddress" required>
+        </div>
+        <div class="form-group">
+          <label for="deliveryStatus">Status</label>
+          <select id="deliveryStatus" name="status" required>
+            <option value="pending">Pending</option>
+            <option value="ofd">Out for Delivery</option>
+            <option value="delivered">Delivered</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('deliveryModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Delivery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5001';
+    let couriers = [];
+    let deliveries = [];
+
+    // Show specific section
+    function showSection(section) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      
+      // Show selected section
+      document.getElementById(`${section}-section`).classList.add('active');
+      event.target.classList.add('active');
+      
+      // Load data for the section
+      if (section === 'couriers') {
+        loadCouriers();
+      } else if (section === 'deliveries') {
+        loadDeliveries();
+      }
+    }
+
+    // Load couriers
+    async function loadCouriers() {
+      try {
+        const response = await fetch(`${API_BASE}/couriers`);
+        if (!response.ok) throw new Error('Failed to fetch couriers');
+        
+        couriers = await response.json();
+        renderCouriers();
+        updateMetrics();
+      } catch (error) {
+        document.getElementById('couriers-content').innerHTML = 
+          `<div class="error">Error loading couriers: ${error.message}</div>`;
+      }
+    }
+
+    // Load deliveries
+    async function loadDeliveries() {
+      try {
+        const token = localStorage.getItem('authToken');
+        const headers = token ? { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` } : { 'Content-Type': 'application/json' };
+
+        const response = await fetch(`${API_BASE}/api/deliveries`, { headers });
+        if (!response.ok) throw new Error('Failed to fetch deliveries');
+        
+        deliveries = await response.json();
+        renderDeliveries();
+        updateMetrics();
+      } catch (error) {
+        document.getElementById('deliveries-content').innerHTML = 
+          `<div class="error">Error loading deliveries: ${error.message}</div>`;
+      }
+    }
+
+    // Render couriers table
+    function renderCouriers() {
+      const content = document.getElementById('couriers-content');
+      
+      if (couriers.length === 0) {
+        content.innerHTML = '<div class="loading">No couriers found</div>';
+        return;
+      }
+
+      const tableHTML = `
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Vehicle</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${couriers.map(courier => `
+              <tr>
+                <td>
+                  <div class="table-profile">
+                    <div class="table-avatar">${courier.name.charAt(0).toUpperCase()}</div>
+                    <div class="table-name">${courier.name}</div>
+                  </div>
+                </td>
+                <td>${courier.phone}</td>
+                <td>${courier.vehicle}</td>
+                <td>
+                  <select class="status-select" onchange="updateCourierStatus('${courier._id}', this.value)">
+                    <option value="available" ${courier.status === 'available' ? 'selected' : ''}>Available</option>
+                    <option value="busy" ${courier.status === 'busy' ? 'selected' : ''}>Busy</option>
+                  </select>
+                </td>
+                <td>
+                  <button class="delete-btn" onclick="deleteCourier('${courier._id}')">Delete</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      
+      content.innerHTML = tableHTML;
+    }
+
+    // Render deliveries table
+    function renderDeliveries() {
+      const content = document.getElementById('deliveries-content');
+      
+      if (deliveries.length === 0) {
+        content.innerHTML = '<div class="loading">No deliveries found</div>';
+        return;
+      }
+
+      const tableHTML = `
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Customer ID</th>
+              <th>Courier</th>
+              <th>Pickup Address</th>
+              <th>Drop Address</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${deliveries.map(delivery => `
+              <tr>
+                <td>${delivery.customerId || 'N/A'}</td>
+                <td>${delivery.courierId ? delivery.courierId.name : 'Unassigned'}</td>
+                <td>${delivery.pickup.address}</td>
+                <td>${delivery.drop.address}</td>
+                <td>
+                  <select class="status-select" onchange="updateDeliveryStatus('${delivery._id}', this.value)">
+                    <option value="pending" ${delivery.status === 'pending' ? 'selected' : ''}>Pending</option>
+                    <option value="ofd" ${delivery.status === 'ofd' ? 'selected' : ''}>Out for Delivery</option>
+                    <option value="delivered" ${delivery.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                  </select>
+                </td>
+                <td>
+                  <button class="delete-btn" onclick="deleteDelivery('${delivery._id}')">Delete</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      
+      content.innerHTML = tableHTML;
+    }
+
+    // Update courier status
+    async function updateCourierStatus(courierId, status) {
+      try {
+        const response = await fetch(`${API_BASE}/couriers/${courierId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+        
+        if (!response.ok) throw new Error('Failed to update courier status');
+        
+        showMessage('Courier status updated successfully', 'success');
+        loadCouriers(); // Refresh the table
+      } catch (error) {
+        showMessage(`Error updating courier status: ${error.message}`, 'error');
+      }
+    }
+
+    // Update delivery status
+    async function updateDeliveryStatus(deliveryId, status) {
+      try {
+        const token = localStorage.getItem('authToken');
+        const response = await fetch(`${API_BASE}/api/deliveries/${deliveryId}/status`, {
+          method: 'PATCH',
+          headers: token ? { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` } : { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+        
+        if (!response.ok) throw new Error('Failed to update delivery status');
+        
+        showMessage('Delivery status updated successfully', 'success');
+        loadDeliveries(); // Refresh the table
+      } catch (error) {
+        showMessage(`Error updating delivery status: ${error.message}`, 'error');
+      }
+    }
+
+    // Delete courier
+    async function deleteCourier(courierId) {
+      if (!confirm('Are you sure you want to delete this courier?')) return;
+      
+      try {
+        const response = await fetch(`${API_BASE}/couriers/${courierId}`, {
+          method: 'DELETE'
+        });
+        
+        if (!response.ok) throw new Error('Failed to delete courier');
+        
+        showMessage('Courier deleted successfully', 'success');
+        loadCouriers(); // Refresh the table
+      } catch (error) {
+        showMessage(`Error deleting courier: ${error.message}`, 'error');
+      }
+    }
+
+    // Delete delivery
+    async function deleteDelivery(deliveryId) {
+      if (!confirm('Are you sure you want to delete this delivery?')) return;
+      
+      try {
+        const token = localStorage.getItem('authToken');
+        const response = await fetch(`${API_BASE}/api/deliveries/${deliveryId}`, {
+          method: 'DELETE',
+          headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+        });
+        
+        if (!response.ok) throw new Error('Failed to delete delivery');
+        
+        showMessage('Delivery deleted successfully', 'success');
+        loadDeliveries(); // Refresh the table
+      } catch (error) {
+        showMessage(`Error deleting delivery: ${error.message}`, 'error');
+      }
+    }
+
+    // Modal functions
+    function openCourierModal() {
+      document.getElementById('courierModal').style.display = 'block';
+    }
+
+    function openDeliveryModal() {
+      document.getElementById('deliveryModal').style.display = 'block';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Form submissions
+  document.getElementById('courierForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      
+      try {
+        const response = await fetch(`${API_BASE}/api/couriers`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (!response.ok) throw new Error('Failed to create courier');
+        
+        showMessage('Courier created successfully', 'success');
+        closeModal('courierModal');
+        e.target.reset();
+        loadCouriers();
+      } catch (error) {
+        showMessage(`Error creating courier: ${error.message}`, 'error');
+      }
+    });
+
+    document.getElementById('deliveryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      
+      // Add default coordinates for pickup and drop locations
+      data.pickup = {
+        address: data.pickupAddress,
+        location: {
+          type: 'Point',
+          coordinates: [77.2090, 28.6139] // Default to Delhi coordinates
+        }
+      };
+      data.drop = {
+        address: data.dropAddress,
+        location: {
+          type: 'Point',
+          coordinates: [77.2090, 28.6139] // Default to Delhi coordinates
+        }
+      };
+      
+      delete data.pickupAddress;
+      delete data.dropAddress;
+      
+      try {
+        const token = localStorage.getItem('authToken');
+        const headers = token ? { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` } : { 'Content-Type': 'application/json' };
+
+        const response = await fetch(`${API_BASE}/api/deliveries`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(data)
+        });
+        
+        if (!response.ok) throw new Error('Failed to create delivery');
+        
+        showMessage('Delivery created successfully', 'success');
+        closeModal('deliveryModal');
+        e.target.reset();
+        loadDeliveries();
+      } catch (error) {
+        showMessage(`Error creating delivery: ${error.message}`, 'error');
+      }
+    });
+
+    // Show message
+    function showMessage(message, type) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = type;
+      messageDiv.textContent = message;
+      messageDiv.style.position = 'fixed';
+      messageDiv.style.top = '20px';
+      messageDiv.style.right = '20px';
+      messageDiv.style.zIndex = '1001';
+      messageDiv.style.minWidth = '300px';
+      
+      document.body.appendChild(messageDiv);
+      
+      setTimeout(() => {
+        messageDiv.remove();
+      }, 3000);
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+    }
+
+    // Update metrics
+    function updateMetrics() {
+      // Update total orders
+      const totalOrders = deliveries.length;
+      document.getElementById('totalOrders').textContent = totalOrders;
+      
+      // Update active deliveries
+      const activeDeliveries = deliveries.filter(d => d.status !== 'delivered').length;
+      document.getElementById('activeDeliveries').textContent = activeDeliveries;
+      
+      // Update available couriers
+      const availableCouriers = couriers.filter(c => c.status === 'available').length;
+      document.getElementById('availableCouriers').textContent = availableCouriers;
+      
+      // Update revenue (mock calculation)
+      const revenue = deliveries.filter(d => d.status === 'delivered').length * 150; // ₹150 per delivery
+      document.getElementById('totalRevenue').textContent = `₹${revenue.toLocaleString()}`;
+      
+      // Update chart statistics
+      const completedDeliveries = deliveries.filter(d => d.status === 'delivered').length;
+      const pendingDeliveries = deliveries.filter(d => d.status === 'pending').length;
+      const inTransitDeliveries = deliveries.filter(d => d.status === 'ofd').length;
+      
+      document.getElementById('completedDeliveries').textContent = completedDeliveries;
+      document.getElementById('pendingDeliveries').textContent = pendingDeliveries;
+      document.getElementById('inTransitDeliveries').textContent = inTransitDeliveries;
+      
+      // Mock performance metrics
+      const successRate = totalOrders > 0 ? Math.round((completedDeliveries / totalOrders) * 100) : 0;
+      const avgDeliveryTime = completedDeliveries > 0 ? Math.round(Math.random() * 3 + 1) : 0;
+      const customerRating = (4.2 + Math.random() * 0.8).toFixed(1);
+      
+      document.getElementById('successRate').textContent = `${successRate}%`;
+      document.getElementById('avgDeliveryTime').textContent = `${avgDeliveryTime}h`;
+      document.getElementById('customerRating').textContent = `${customerRating}★`;
+    }
+
+    // Load initial data (deliveries only for admin)
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDeliveries();
+    });
+  </script>
+  <script src="utils.js" defer></script>
+</body>
+</html>

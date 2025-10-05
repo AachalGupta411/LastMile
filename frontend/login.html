@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | LastMile</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: #f8fafc; 
+      color: #1e293b; 
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-container {
+      max-width: 420px;
+      width: 100%;
+      margin: 20px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+      padding: 36px 32px 32px 32px;
+      text-align: center;
+    }
+    .login-title { 
+      color: #1e293b; 
+      font-size: 2.1rem; 
+      font-weight: 700; 
+      margin-bottom: 18px; 
+    }
+    .login-desc { 
+      color: #64748b; 
+      font-size: 1.1rem; 
+      margin-bottom: 28px; 
+      line-height: 1.6;
+    }
+    label { 
+      display: block; 
+      text-align: left; 
+      margin: 10px 0 5px; 
+      color: #374151;
+      font-weight: 500;
+    }
+    input { 
+      width: 100%; 
+      padding: 12px; 
+      border-radius: 8px; 
+      border: 1px solid #d1d5db; 
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      outline: none;
+    }
+    button { 
+      margin-top: 20px; 
+      padding: 12px 24px; 
+      border: none; 
+      border-radius: 8px; 
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); 
+      color: white; 
+      font-weight: 600; 
+      cursor: pointer; 
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+    button:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+      transform: translateY(-1px);
+    }
+    .login-success { 
+      color: #059669; 
+      margin-top: 18px; 
+      font-weight: 600; 
+      background: #d1fae5;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #a7f3d0;
+    }
+    .login-error { 
+      color: #dc2626; 
+      margin-top: 18px; 
+      font-weight: 600; 
+      background: #fee2e2;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #fecaca;
+    }
+    .register-link { 
+      display: block; 
+      margin-top: 24px; 
+      color: #3b82f6; 
+      text-decoration: none; 
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .register-link:hover { 
+      color: #1d4ed8; 
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-title">Login</div>
+    <div class="login-desc">Sign in to manage your deliveries with LastMile.</div>
+    <form id="loginForm">
+      <label>Email
+        <input name="email" type="email" required autocomplete="email" />
+      </label>
+      <label>Password
+        <input name="password" type="password" required autocomplete="current-password" />
+      </label>
+      <button type="submit">Login</button>
+    </form>
+    <div id="loginResult"></div>
+    <a class="register-link" href="register.html">Don't have an account? Register</a>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5001';
+    const form = document.getElementById('loginForm');
+    const resultDiv = document.getElementById('loginResult');
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const data = {
+        email: form.email.value,
+        password: form.password.value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (res.ok) {
+          if (result && result.token) {
+            localStorage.setItem('authToken', result.token);
+            try {
+              const payload = JSON.parse(atob(result.token.split('.')[1] || '')) || {};
+              const next = payload.role === 'admin' ? 'admin.html' : 'index.html';
+              resultDiv.textContent = "Login successful! Redirecting...";
+              resultDiv.className = "login-success";
+              setTimeout(() => { window.location.href = next; }, 900);
+              return;
+            } catch(_) {}
+          }
+          // Fallback
+          resultDiv.textContent = "Login successful! Redirecting...";
+          resultDiv.className = "login-success";
+          setTimeout(() => { window.location.href = "index.html"; }, 900);
+        } else {
+          resultDiv.textContent = result.message || "Login failed.";
+          resultDiv.className = "login-error";
+        }
+      } catch (err) {
+        resultDiv.textContent = "Network error. Please try again.";
+        resultDiv.className = "login-error";
+      }
+    };
+  </script>
+</body>
+</html>

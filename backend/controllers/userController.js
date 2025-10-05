@@ -1,0 +1,4 @@
+// Controller removed — handlers have been inlined into `routes/userRoutes.js`.
+// Left as a harmless stub for compatibility. Do not import this file.
+
+module.exports = {};
